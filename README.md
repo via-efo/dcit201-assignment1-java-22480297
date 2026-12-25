@@ -35,3 +35,39 @@ Ama Mensah (024****567): GHS 2500.00
 Kofi Mensah (055****543): GHS 500.00
 
 Process finished with exit code 0
+
+
+# Explanation
+
+## 1.
+
+There is no `setBalance()` because we do not want other classes to change the wallet balance directly.
+
+The balance should only change through the methods provided in the class, such as `deposit()`, `withdraw()` and `transfer()`.
+If a `setBalance()` method existed, someone could change the balance without actually depositing money. Removing it helps to protect the wallet balance.
+
+## 2. 
+
+There is no `getPin()` because the PIN is private and should remain confidential.
+
+If we created a `getPin()` method, other classes could access and display the user's PIN. This would be a security risk.
+
+
+## 3.
+
+If balance were public, any other class could access and change it directly.
+
+For example:
+
+```java
+wallet1.balance = 100000;
+```
+
+This would allow someone to increase or decrease the wallet balance without using the deposit or withdrawal methods.
+
+## Conclusion
+
+The reason for making the fields private is encapsulation.
+
+Encapsulation protects the data in a class by preventing direct access from other classes. It ensures that important information, such as the wallet balance and PIN, can only be accessed or changed in controlled ways.
+```
