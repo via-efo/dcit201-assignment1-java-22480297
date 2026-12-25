@@ -71,3 +71,47 @@ The reason for making the fields private is encapsulation.
 
 Encapsulation protects the data in a class by preventing direct access from other classes. It ensures that important information, such as the wallet balance and PIN, can only be accessed or changed in controlled ways.
 ```
+
+
+
+## Class Hierarchy
+
+The class hierarchy shows how the different vehicle classes inherit from one another.
+
+```text
+                  Vehicle
+                     |
+        ---------------------------
+        |           |             |
+      Trotro       Taxi      IntercityBus
+                                  |
+                                VipBus
+```
+
+The `Vehicle` class is the parent class. Trotro, Taxi and IntercityBus inherit from Vehicle. VipBus inherits from IntercityBus.
+
+## Overriding getRegistrationNumber() in Taxi
+
+I tried to override the `getRegistrationNumber()` method in the Taxi class by writing
+```java
+@Override
+public String getRegistrationNumber() {
+    return "Taxi Registration";
+}
+```
+
+### Compiler Error
+
+```text
+getRegistrationNumber() in Taxi cannot override
+getRegistrationNumber() in Vehicle
+overridden method is final
+```
+
+### Explanation
+
+The error occurs because the `getRegistrationNumber()` method in the Vehicle class was declared with the `final` keyword.
+A final method cannot be overridden by any subclass.
+Since Taxi extends Vehicle, so it inherits the `getRegistrationNumber()` method, but it cannot provide its own version of that method.
+The `final` keyword prevents subclasses from changing how the registration number is returned.
+
